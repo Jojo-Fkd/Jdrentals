@@ -1,0 +1,228 @@
+/* RESET */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+*::selection {
+  background: #784343;
+  color: var(--BACKGROUND);
+}
+
+img::selection {
+  background: none;
+}
+
+ul {
+  list-style: none;
+}
+
+li {
+  cursor: pointer;
+}
+
+a:any-link,
+a:visited {
+  text-decoration: none;
+  color: var(--PRIMARY);
+}
+
+button {
+  border: none;
+  outline: none;
+  outline-color: none;
+}
+
+/* VARIABLES */
+
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap");
+
+:root {
+  --THEME-COLOR: #0d540d;
+  --MAIN-FONT: "Open Sans";
+  --BACKGROUND-COLOR: #b7b7b7;
+}
+
+body {
+  position: relative;
+}
+
+body.covered {
+  overflow: hidden;
+}
+
+/* HEADER STYLES */
+
+header {
+  background: var(--THEME-COLOR);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 1rem;
+}
+
+header h1 a:any-link img {
+  width: 75px;
+}
+
+header nav ul {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+header nav ul li a:any-link img {
+  width: 22px;
+}
+
+/* MAIN CONTENT */
+
+main {
+  padding: 2rem;
+  padding-top: 4rem;
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+figure {
+  display: flex;
+  gap: 1.3rem;
+  flex-direction: column;
+  width: 100%;
+  padding: 1.1rem;
+  border-radius: 10px;
+  border: 1px solid rgb(191, 191, 191);
+  background: #f3f2f2;
+  box-shadow: 5px 5px rgba(0, 0, 0, 0.1);
+}
+
+figure img {
+  width: 100%;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+figure figcaption {
+  font-family: var(--MAIN-FONT);
+  font-size: 1.2rem;
+}
+
+figure figcaption p {
+  font-size: 1.1rem;
+  margin-bottom: 0.3rem;
+}
+
+figure figcaption button {
+  margin-top: 0.3rem;
+  height: 45px;
+  width: 120px;
+  font-family: var(--MAIN-FONT);
+  font-size: 1rem;
+  font-weight: 300;
+  background: var(--THEME-COLOR);
+  color: white;
+  border-radius: 5px;
+}
+
+figure figcaption button {
+  cursor: pointer;
+}
+
+.popup {
+  position: fixed;
+  content: "";
+  height: 100%;
+  width: 100%;
+  top: 0;
+  left: 0;
+  backdrop-filter: blur(5px);
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  z-index: -1;
+  transition: all 0.3s ease;
+  padding: 2rem;
+}
+
+.popup.active {
+  opacity: 1;
+  z-index: 100;
+}
+
+.detail-container figure {
+  display: flex;
+  width: fit-content;
+}
+
+.detail-container figure img {
+  width: 250px;
+}
+
+.detail-container figure figcaption button {
+  width: 150px;
+  height: 55px;
+}
+
+img.close {
+  width: 30px !important;
+  align-self: center;
+  border: 1px solid var(--THEME-COLOR);
+  padding: 0.4rem;
+  background: white;
+  cursor: pointer;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media screen and (max-width: 890px) {
+  main {
+    gap: 1rem;
+    padding: 1rem;
+    padding-top: 4rem;
+  }
+
+  figure figcaption p {
+    font-size: 0.9rem;
+  }
+}
+
+@media screen and (max-width: 700px) {
+  figure figcaption button {
+    margin-top: 0.5rem;
+    height: 40px;
+    width: 100px;
+    font-size: 0.8rem;
+  }
+}
+
+@media screen and (max-width: 670px) {
+  main {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media screen and (max-width: 460px) {
+  main {
+    grid-template-columns: repeat(1, 1fr);
+  }
+}
+
+/* FOR POPUP */
+
+@media screen and (max-width: 375px) {
+  .detail-container figure img {
+    width: 220px;
+  }
+}
+
+footer {
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  font-family: var(--MAIN-FONT);
+  padding: 2rem;
+  color: var(--THEME-COLOR);
+}
